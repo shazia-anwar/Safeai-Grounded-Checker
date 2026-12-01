@@ -8,8 +8,6 @@ STOP_WORDS = {
     "would", "should", "has", "have", "had"
 }
 
-# Contractions ending in n't are normalized to a separate "not" token in
-# get_words(), so negation is handled consistently for "not", "can't", etc.
 NEGATION_WORDS = {"not", "no", "never", "without"}
 TOKEN_PATTERN = re.compile(
     r"₹\s*\d+(?:,\d{3})*(?:\.\d+)?|"
@@ -94,9 +92,6 @@ def check_claim(claim, reference):
     reference_words = get_words(best_sentence) if best_sentence else set()
     reference_negation = reference_words & NEGATION_WORDS
     
-    # Only call this a negation conflict when the claim and evidence share a
-    # substantial amount of non-negation content. This avoids treating any
-    # sentence containing "no" as a contradiction of an unrelated claim.
     claim_content = claim_words - NEGATION_WORDS
     reference_content = reference_words - NEGATION_WORDS
     shared_content = claim_content & reference_content
