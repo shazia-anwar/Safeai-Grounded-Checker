@@ -1,0 +1,5 @@
+Delivery charges are ₹50 for standard orders.
+Orders above ₹500 qualify for free delivery.
+Orders are dispatched within two business days.
+Unused items can be returned within 14 days of delivery.
+Refunds are processed within 5 to 7 business days after approval.
